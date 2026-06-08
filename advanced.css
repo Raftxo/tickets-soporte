@@ -1,0 +1,289 @@
+html {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    min-height: 100%;
+    color: #26313d;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(95, 130, 150, 0.22), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(105, 120, 135, 0.18), transparent 24%),
+        linear-gradient(135deg, #3d4952, #59656d);
+    transition: background 0.5s, color 0.5s;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -80px;
+    left: -80px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow: 520px 140px 80px rgba(255, 255, 255, 0.1);
+    animation: glowMove 8s infinite alternate;
+    pointer-events: none;
+}
+
+body.night {
+    color: #e8edf2;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(40, 90, 130, 0.35), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(90, 70, 130, 0.25), transparent 24%),
+        linear-gradient(135deg, #17202a, #26313d);
+}
+
+body.night::before {
+    background: rgba(120, 180, 220, 0.12);
+    box-shadow: 520px 140px 80px rgba(160, 130, 220, 0.12);
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(45px, 35px);
+    }
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px #7d8993;
+    position: relative;
+    z-index: 1;
+}
+
+body.night .container {
+    background: rgba(28, 39, 51, 0.92);
+    box-shadow: 0 6px 18px #111820;
+}
+
+h1,
+h2 {
+    text-align: center;
+    color: #26313d;
+}
+
+body.night h1,
+body.night h2 {
+    color: #f2f6f9;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background: #f7f9fa;
+    color: #26313d;
+}
+
+body.night input {
+    background: #22303d;
+    color: #f2f6f9;
+    border-color: #496170;
+}
+
+input:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 5px #99ccff;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #cccccc;
+    font-size: 16px;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #004c99;
+    box-shadow: 0 5px 12px #999999;
+    transform: translateY(-2px);
+}
+
+.theme-button {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    border-radius: 50%;
+    background-color: #26313d;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 46px;
+    text-align: center;
+}
+
+.theme-button:hover {
+    background-color: #111820;
+}
+
+body.night .theme-button {
+    background-color: #d7dde3;
+    color: #17202a;
+}
+
+body.night .theme-button:hover {
+    background-color: #ffffff;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #f7f7f7;
+    margin: 10px 0;
+    padding: 10px;
+    border-left: 5px solid #0066cc;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px #dddddd;
+    color: #26313d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.night li {
+    background: #22303d;
+    color: #f2f6f9;
+    box-shadow: 0 2px 5px #111820;
+}
+
+.ticket-info {
+    margin-bottom: 0;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.pending {
+    border-left-color: #ff9900;
+}
+
+.resolved {
+    border-left-color: #22aa55;
+    background: #e9f8ee;
+}
+
+body.night .resolved {
+    background: #1d3b2b;
+}
+
+.ticket-button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 34px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px #cccccc;
+}
+
+.pending .ticket-button {
+    background-color: #e6f4ea;
+    color: #177a3d;
+}
+
+.pending .ticket-button:hover {
+    background-color: #ccebd5;
+}
+
+body.night .pending .ticket-button {
+    background-color: #233d2e;
+    color: #9ee6b6;
+}
+
+body.night .pending .ticket-button:hover {
+    background-color: #2d4f3b;
+}
+
+.resolved .ticket-button {
+    background-color: #eef2f5;
+    color: #33424f;
+}
+
+.resolved .ticket-button:hover {
+    background-color: #d7dde3;
+}
+
+body.night .ticket-button {
+    box-shadow: 0 2px 5px #111820;
+}
+
+body.night .resolved .ticket-button {
+    background-color: #2d3741;
+    color: #d7dde3;
+}
+
+.counter {
+    margin-top: 15px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.modal {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 3;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 90%;
+    max-width: 330px;
+    background: white;
+    color: #26313d;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 6px 18px #111820;
+}
+
+.modal-box p {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+body.night .modal-box {
+    background: #22303d;
+    color: #f2f6f9;
+}

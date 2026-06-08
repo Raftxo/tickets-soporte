@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced IT Support</title>
+    <link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+
+<button id="themeButton" class="theme-button" title="Night mode">☾</button>
+
+<div class="container">
+    <h1>Advanced IT Support</h1>
+
+    <input type="text" id="device" placeholder="Device (Example: PC-04)">
+    <input type="text" id="issue" placeholder="Issue description">
+
+    <button id="btnTicket">OPEN TICKET</button>
+
+    <h2>Support Tickets</h2>
+    <ul id="ticketList"></ul>
+
+    <div class="counter">
+        Pending: <span id="pendingCount">0</span> |
+        Resolved: <span id="resolvedCount">0</span>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-box">
+        <p>Please fill in all fields</p>
+        <button id="modalButton">OK</button>
+    </div>
+</div>
+
+<script src="advanced.js"></script>
+</body>
+</html>
